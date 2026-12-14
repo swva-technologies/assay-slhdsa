@@ -16,7 +16,7 @@ recorded in [`docs/PLAN.md`](docs/PLAN.md).
 | Key generation, signing (internal, pure, pre-hash; deterministic and hedged), verification | executable, on byte strings |
 | ACVP vectors: 120 keyGen, 624 sigGen, 504 sigVer, all twelve parameter sets | all match |
 | Correctness on the byte interface | Proved (`SlhDsa.verify_sign`) |
-| Unforgeability | proved in VCVio (random-oracle and quantum random-oracle models), not restated here |
+| Unforgeability (SUF-CMA), SHAKE sets, pure mode | Proved under assumption (random-oracle model, adversary query budget): VCVio's bound, restated for the scheme whose SHAKE instantiation is `SlhDsa.sign`/`SlhDsa.verify` (`SlhDsa.strongUnforgeableAdvantage_le`) |
 
 Each theorem's status (Proved, Proved under assumption, Statement only, Tested) is in
 [`docs/API_SURFACE.md`](docs/API_SURFACE.md); cite results only with it.

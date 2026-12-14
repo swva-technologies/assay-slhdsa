@@ -3,6 +3,7 @@ module
 public import SlhDsa.Parameters
 public import SlhDsa.Scheme
 public import SlhDsa.Correctness
+public import SlhDsa.Security
 
 /-!
 # SlhDsa

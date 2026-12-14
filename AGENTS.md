@@ -42,6 +42,7 @@ SlhDsa/
   Parameters.lean        The twelve FIPS 205 parameter sets (VCVio's), names and sizes
   Scheme.lean            keygen, sign, verify on byte strings; internal, pure and pre-hash framing
   Correctness.lean       Honest signatures verify, on the byte interface
+  Security.lean          VCVio's SUF-CMA bound for the SHAKE sets, bridged to the byte functions
 scripts/
   setup_lean_env.sh      Lean environment setup
   HeadlineStatements.lean Headline statement freeze

@@ -15,6 +15,11 @@ each place where the specification document, the vectors and the model disagree.
 * **`SlhDsa/Correctness.lean`** proves that the composition preserves VCVio's correctness
   theorem: the codecs round-trip, so verifying an honest signature reduces to
   `slh_verify_internal` on `slh_sign_internal`'s output.
+* **`SlhDsa/Security.lean`** ties VCVio's pure-mode random-oracle scheme over one SHAKE oracle
+  (`SLHDSA.Security.wireShakeScheme`) to the byte functions: answering its oracle by SHAKE gives
+  `SlhDsa.verify`, and deterministic `SlhDsa.sign`, at the six SHAKE parameter sets. Its
+  SUF-CMA bounds are VCVio's, restated. The SHA2 sets use two hash families and are outside
+  VCVio's single-oracle model.
 * **`scripts/AcvpTests.lean`** maps each ACVP record to those functions on Assay's
   `Assay.Kat.Acvp` runner.
 
