@@ -35,3 +35,58 @@ example (set : ParamSet) (framing : Framing) (sk pk : List Byte)
     (sign set framing sk message optRand).toBool = false ∧
       verify set framing pk message signature = false :=
   sign_verify_of_encode_error set framing sk pk message signature optRand e hEncode
+
+section Security
+
+open OracleComp SignatureAlg SLHDSA.Concrete SLHDSA.Security
+open scoped ENNReal
+
+example (set : ParamSet) (hShake : set.hashFamily = .shake) (ctx : PureContext)
+    (optRand : PublicKeyCore (shakeCore set.validatedParams) →
+      ProbComp (shakeCore set.validatedParams).Y)
+    (pkSeedDist : ProbComp (shakeCore set.validatedParams).PkSeed)
+    (pk message signature : List Byte) :
+    ((wireShakeScheme set.validatedParams ctx optRand pkSeedDist).map
+        (simulateQ' (unifFwdAnswerImpl (shakeAnswer set.validatedParams)))).verify pk message
+        signature =
+      pure (verify set (.pure ctx.bytes) pk message signature) :=
+  verify_eq_wireShakeScheme set hShake ctx optRand pkSeedDist pk message signature
+
+example (set : ParamSet) (ctx : PureContext)
+    (pkSeedDist : ProbComp (shakeCore set.validatedParams).PkSeed)
+    (sk : SecretKeyCore (shakeCore set.validatedParams)) (message : List Byte) :
+    ((wireShakeScheme set.validatedParams ctx (deterministicRandomizer set) pkSeedDist).map
+        (simulateQ' (unifFwdAnswerImpl (shakeAnswer set.validatedParams)))).sign
+        (encodePublicKey (shakeWireCodec set.validatedParams.params) ⟨sk.pkSeed, sk.pkRoot⟩) sk
+        message =
+      pure (pureSignature set ctx sk message) :=
+  wireShakeScheme_sign set ctx pkSeedDist sk message
+
+example (set : ParamSet) (hShake : set.hashFamily = .shake) (ctx : PureContext)
+    (sk : SecretKeyCore (shakeCore set.validatedParams)) (message : List Byte) :
+    sign set (.pure ctx.bytes) (encodeSecretKey (shakeWireCodec set.validatedParams.params) sk)
+        message none = .ok (pureSignature set ctx sk message) :=
+  sign_encodeSecretKey set hShake ctx sk message
+
+example (set : ParamSet) (ctx : PureContext)
+    {optRand : PublicKeyCore (shakeCore set.validatedParams) →
+      ProbComp (shakeCore set.validatedParams).Y}
+    (adv : StrongUnforgeableAdversary (wireShakeScheme set.validatedParams ctx optRand
+      ($ᵗ (shakeCore set.validatedParams).PkSeed)))
+    {qh qs : ℕ} (hadv : adv.RomQueryBound qh qs) :
+    strongUnforgeableAdvantage (shakeRuntime set.validatedParams) adv ≤
+      byteBound set.validatedParams qh qs + honestAdrsCount set.validatedParams / 2 ^ 256 *
+        weakSeedFactor set.validatedParams (everySeedBound set.validatedParams qh qs) :=
+  strongUnforgeableAdvantage_le set ctx adv hadv
+
+example (set : ParamSet) (ctx : PureContext)
+    (adv : StrongUnforgeableAdversary (wireShakeScheme set.validatedParams ctx
+      (fun _ => $ᵗ (shakeCore set.validatedParams).Y)
+      ($ᵗ (shakeCore set.validatedParams).PkSeed)))
+    {qh qs : ℕ} (hadv : adv.RomQueryBound qh qs) :
+    strongUnforgeableAdvantage (shakeRuntime set.validatedParams) adv ≤
+      byteBoundHedged set.validatedParams qh qs + honestAdrsCount set.validatedParams / 2 ^ 256 *
+        weakSeedFactor set.validatedParams (everySeedBoundHedged set.validatedParams qh qs) :=
+  strongUnforgeableAdvantage_le_hedged set ctx adv hadv
+
+end Security

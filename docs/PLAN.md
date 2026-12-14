@@ -37,7 +37,7 @@ A scheme joins Assay when this repository has (Assay `docs/DEVELOPMENT.md` § 4.
 | 6 | Specification quirks recorded (`docs/DEVELOPMENT.md`) | done |
 | 7 | Bridge theorems, or each executable function listed as tested only | the byte functions are VCVio's definitions composed with its codecs; `SlhDsa.sign_encode`, `SlhDsa.verify_encode` |
 | 8 | Correctness: honest signatures verify, for every parameter set | done (`SlhDsa.verify_sign`) |
-| 9 | Security: the scheme's notion as a bound on a named reduction under named assumptions | in VCVio (`HashSig.SLHDSA.Security.Wire`, `HashSig.SLHDSA.SHAKE128s`); not restated here |
+| 9 | Security: the scheme's notion as a bound on a named reduction under named assumptions | done for the SHAKE sets: VCVio's SUF-CMA bounds (`HashSig.SLHDSA.Security.Wire`) restated in `SlhDsa/Security.lean`, with bridges showing its random-oracle scheme instantiated by SHAKE is `SlhDsa.sign`/`SlhDsa.verify` |
 | 10 | The shared gates in CI (`assay-gates.yml`) | done |
 
 ## Milestones
@@ -46,5 +46,5 @@ One pull request per milestone, each with every test passing locally.
 
 1. **S0, ACVP conformance.** The byte-level interface, the fetch script, the ACVP runner on all
    three vector sets, correctness on the byte interface, CI.
-2. **S1, security on the byte interface.** Restate VCVio's SHAKE unforgeability bound for the
+2. **S1, security on the byte interface (done).** Restate VCVio's SHAKE unforgeability bound for the
    byte-level `sign`/`verify` of this repository, through the codec round trips.
