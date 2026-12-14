@@ -1,0 +1,24 @@
+name: Lean 4 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    # Pin to the Assay commit of lakefile.lean.
+    uses: swva-technologies/assay/.github/workflows/assay-gates.yml@da6ce6a1a56ce45cdafd1e5d32b9ad8898d571e9
+    with:
+      roots: SlhDsa
+      source-dirs: SlhDsa scripts
+      # The first record of every ACVP group (12 keyGen, 72 sigGen, 36 sigVer); a full run of
+      # all 1,248 records is local (about two CPU-hours).
+      test-command: ./scripts/fetch_acvp.sh && lake build acvp && ACVP_TESTS=1 lake exe acvp
