@@ -16,7 +16,7 @@ package assaySlhdsa where
 -- The Assay framework at a pinned commit; Mathlib and VCVio come through it at its pins.
 -- Keep `lean-toolchain` equal to Assay's, and pin `.github/workflows/lean4-build.yml` to the
 -- same commit.
-require assay from git "https://github.com/swva-technologies/assay" @ "da6ce6a1a56ce45cdafd1e5d32b9ad8898d571e9"
+require assay from git "https://github.com/swva-technologies/assay" @ "7bfa27a8db4ae2e323ab2e32f6eaf964d3f0df03"
 
 @[default_target]
 lean_lib SlhDsa where
@@ -26,4 +26,10 @@ lean_lib SlhDsa where
 -- The NIST ACVP vectors (`lake exe acvp`), on Assay's ACVP runner.
 lean_exe acvp where
   root := `AcvpTests
+  srcDir := "scripts"
+
+-- Differential tests against a C implementation of FIPS 205, built by
+-- `scripts/build_reference.sh` under the sanitizers.
+lean_exe diff where
+  root := `Differential
   srcDir := "scripts"

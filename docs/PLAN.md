@@ -39,6 +39,7 @@ A scheme joins Assay when this repository has (Assay `docs/DEVELOPMENT.md` § 4.
 | 8 | Correctness: honest signatures verify, for every parameter set | done (`SlhDsa.verify_sign`) |
 | 9 | Security: the scheme's notion as a bound on a named reduction under named assumptions | done for the SHAKE sets: VCVio's SUF-CMA bounds (`HashSig.SLHDSA.Security.Wire`) restated in `SlhDsa/Security.lean`, with bridges showing its random-oracle scheme instantiated by SHAKE is `SlhDsa.sign`/`SlhDsa.verify` |
 | 10 | The shared gates in CI (`assay-gates.yml`) | done |
+| 11 | Differential tests against a C implementation (`Assay.Kat.Differential`; here slhdsa-c, since FIPS 205 has no NIST reference code) | done: all twelve sets agree on fresh and modified inputs, slhdsa-c under the sanitizers |
 
 ## Milestones
 

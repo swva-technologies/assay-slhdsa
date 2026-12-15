@@ -32,6 +32,8 @@ lake build SlhDsa.Parameters   # one module
 lake env lean scripts/HeadlineStatements.lean
 ./scripts/fetch_acvp.sh        # ACVP vector sets into kat/acvp/, SHA-256 checked
 lake exe acvp                   # ACVP_TESTS, ACVP_FIRST, ACVP_SETS bound the run
+./scripts/build_reference.sh   # slhdsa-c, under ASan and UBSan, into .lake/reference/
+lake exe diff                   # differential tests against it (DIFF_CASES, DIFF_FILES, ...)
 ```
 
 ## Source layout
@@ -47,7 +49,11 @@ scripts/
   setup_lean_env.sh      Lean environment setup
   HeadlineStatements.lean Headline statement freeze
   AcvpTests.lean         The ACVP vectors (`lake exe acvp`) on Assay's ACVP runner
+  Differential.lean      Differential tests against a C implementation (`lake exe diff`) on Assay's runner
   fetch_acvp.sh          Fetches the ACVP vector sets at a pinned commit, checked by SHA-256
+  build_reference.sh     Fetches slhdsa-c at a pinned commit, builds its drivers under ASan and UBSan
+differential/
+  slhdsa_nist_api.c, api.h  The NIST signature API over slhdsa-c, for Assay's differential driver
 docs/
   PLAN.md                Target, reuse and milestones
   API_SURFACE.md         Headline declarations and status
@@ -91,4 +97,5 @@ Before committing any `.lean` file, build that module with `lake build <Module.P
 CI calls Assay's reusable workflow `assay-gates.yml` with roots `SlhDsa`: the build
 without warnings, no `sorry`, no `axiom` declarations, manifest drift, hypothesis
 consumption, the axiom audit, the headline statement freeze, the naming rule on new
-declarations, and a subset of the ACVP vectors (`lake exe acvp`).
+declarations, a subset of the ACVP vectors (`lake exe acvp`), and differential tests
+against a C implementation built under the sanitizers (`lake exe diff`).
