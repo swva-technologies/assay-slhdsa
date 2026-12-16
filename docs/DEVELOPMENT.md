@@ -22,6 +22,8 @@ each place where the specification document, the vectors and the model disagree.
   VCVio's single-oracle model.
 * **`scripts/AcvpTests.lean`** maps each ACVP record to those functions on Assay's
   `Assay.Kat.Acvp` runner.
+* **`scripts/Differential.lean`** runs the byte functions beside a C implementation of
+  FIPS 205 on fresh inputs, on Assay's `Assay.Kat.Differential` runner (below).
 
 ## The vectors
 
@@ -40,3 +42,25 @@ each place where the specification document, the vectors and the model disagree.
 |-------|---------------|--------------------|-------------------|
 | Pre-hash digest strength (FIPS 205 §10.2.2) | the digest *should* offer at least `8n` bits of security (a recommendation) | ACVP signs and verifies with every registry digest at every set (152 sigGen records pair a digest of fewer than `2n` bytes with the set, such as SHA2-224 with the 256-bit sets); VCVio's checked `SLHDSA.Concrete.Prehash.sign` refuses those pairs | the standard and the vectors: `SlhDsa.Framing.prehash` uses VCVio's descriptor form without the strength check |
 | Deterministic signing (Algorithm 19, line 2) | `opt_rand = PK.seed` | the same | the same (`sign` with `optRand = none`) |
+
+## Differential tests
+
+The ACVP vectors fix the outputs on NIST's own inputs. `lake exe diff` compares the byte
+functions with a C implementation of FIPS 205 on fresh inputs. The implementation is the PQ
+Code Package's `slhdsa-c`, at the commit pinned in `scripts/build_reference.sh`, built under
+AddressSanitizer and UBSan.
+
+The C side is `differential/slhdsa_nist_api.c`, which presents slhdsa-c through the NIST
+signature API that Assay's driver serves. Both sides use each case's 48-byte seed the same
+way. Its SHAKE256 stream gives `SK.seed`, `SK.prf` and `PK.seed` (`3n` bytes) for key
+generation, then `opt_rand` (`n` bytes) for hedged pure signing with an empty context. The
+signed message is the message followed by the signature.
+
+Keys and signatures must be byte-equal, and verification (pure, empty context) must give the
+C implementation's verdict on the honest signature, on Assay's generic rejection cases and
+on random modifications of the signature, the message and the public key. Deterministic and
+pre-hash signing, and non-empty contexts, are covered by the ACVP vectors only.
+
+CI runs two cases of `SLH-DSA-SHAKE-128f` and `SLH-DSA-SHA2-128f`. Locally, three cases of each
+of the twelve sets, with six random modifications per case, agreed: keys, signatures and 454
+verdicts, with no sanitizer report (about ten minutes on one core).

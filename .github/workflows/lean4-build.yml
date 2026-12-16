@@ -15,10 +15,16 @@ concurrency:
 jobs:
   gates:
     # Pin to the Assay commit of lakefile.lean.
-    uses: swva-technologies/assay/.github/workflows/assay-gates.yml@da6ce6a1a56ce45cdafd1e5d32b9ad8898d571e9
+    uses: swva-technologies/assay/.github/workflows/assay-gates.yml@7bfa27a8db4ae2e323ab2e32f6eaf964d3f0df03
     with:
       roots: SlhDsa
       source-dirs: SlhDsa scripts
       # The first record of every ACVP group (12 keyGen, 72 sigGen, 36 sigVer); a full run of
       # all 1,248 records is local (about two CPU-hours).
       test-command: ./scripts/fetch_acvp.sh && lake build acvp && ACVP_TESTS=1 lake exe acvp
+      # Builds slhdsa-c (a C implementation of FIPS 205) at a pinned commit under
+      # AddressSanitizer and UBSan, and compares the byte functions with it on fresh
+      # random inputs: two cases of the two fast 128-bit sets.
+      differential-command: >-
+        ./scripts/build_reference.sh && lake build diff &&
+        DIFF_CASES=2 DIFF_FILES=SLH-DSA-SHAKE-128f,SLH-DSA-SHA2-128f lake exe diff

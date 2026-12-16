@@ -31,6 +31,8 @@ lake build                      # the SlhDsa library
 ./scripts/fetch_acvp.sh         # the ACVP vector sets into kat/acvp/, SHA-256 checked
 lake exe acvp                   # every record; ACVP_TESTS=<n> (per group), ACVP_FIRST=<i>,
                                 #   ACVP_SETS=SLH-DSA-SHAKE-128f,... bound the run
+./scripts/build_reference.sh    # slhdsa-c (a C implementation of FIPS 205), under ASan and UBSan
+lake exe diff                   # differential tests against it on fresh inputs
 ```
 
 CI runs Assay's shared gates (`assay-gates.yml`) at the Assay commit pinned in
