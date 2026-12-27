@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /*
  * The NIST signature API over a FIPS 205 implementation (see api.h), so that Assay's
  * differential driver can run it beside the Lean model (scripts/Differential.lean):

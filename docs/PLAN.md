@@ -45,7 +45,7 @@ A scheme joins Assay when this repository has (Assay `docs/DEVELOPMENT.md` § 4.
 
 One pull request per milestone, each with every test passing locally.
 
-1. **S0, ACVP conformance.** The byte-level interface, the fetch script, the ACVP runner on all
+1. **S0, ACVP conformance (done).** The byte-level interface, the fetch script, the ACVP runner on all
    three vector sets, correctness on the byte interface, CI.
 2. **S1, security on the byte interface (done).** Restate VCVio's SHAKE unforgeability bound for the
    byte-level `sign`/`verify` of this repository, through the codec round trips.

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 #
 # Fetch the NIST ACVP SLH-DSA vector sets into kat/acvp/ (data only), at a pinned commit of
 # github.com/usnistgov/ACVP-Server, and check each file against its SHA-256.

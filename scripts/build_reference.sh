@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Fetch the C implementation of FIPS 205 by the PQ Code Package
 # (github.com/pq-code-package/slhdsa-c) at a pinned commit into
 # .lake/reference/src, and build, per parameter set, Assay's driver of the NIST
