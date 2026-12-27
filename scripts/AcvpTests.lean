@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 swva-technologies. All rights reserved.
+Released under the MIT license as described in the file LICENSE.
+-/
 import Assay.Kat.Acvp
 import SlhDsa
 

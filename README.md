@@ -16,7 +16,8 @@ recorded in [`docs/PLAN.md`](docs/PLAN.md).
 | Key generation, signing (internal, pure, pre-hash; deterministic and hedged), verification | executable, on byte strings |
 | ACVP vectors: 120 keyGen, 624 sigGen, 504 sigVer, all twelve parameter sets | all match |
 | Correctness on the byte interface | Proved (`SlhDsa.verify_sign`) |
-| Unforgeability (SUF-CMA), SHAKE sets, pure mode | Proved under assumption (random-oracle model, adversary query budget): VCVio's bound, restated for the scheme whose SHAKE instantiation is `SlhDsa.sign`/`SlhDsa.verify` (`SlhDsa.strongUnforgeableAdvantage_le`) |
+| Unforgeability (SUF-CMA), SHAKE sets, pure mode | Proved under assumption (random-oracle model, adversary query budget): VCVio's bound, restated for the scheme whose SHAKE instantiation is `SlhDsa.sign`/`SlhDsa.verify` (`SlhDsa.strongUnforgeableAdvantage_le`). The SHA2 sets have no bound here |
+| Differential tests against slhdsa-c (a C implementation of FIPS 205, under ASan and UBSan) | Tested: keys, signatures and verdicts agree on fresh and modified inputs, all twelve sets |
 
 Each theorem's status (Proved, Proved under assumption, Statement only, Tested) is in
 [`docs/API_SURFACE.md`](docs/API_SURFACE.md); cite results only with it.
@@ -38,4 +39,5 @@ lake exe diff                   # differential tests against it on fresh inputs
 CI runs Assay's shared gates (`assay-gates.yml`) at the Assay commit pinned in
 `lakefile.lean`: the build without warnings, no `sorry`, no `axiom` declarations, manifest
 drift, hypothesis consumption, the axiom audit, the headline statement freeze, the naming
-rule, and a subset of the ACVP vectors.
+rule, a subset of the ACVP vectors (the first record of every group), and two differential
+cases of the two fast 128-bit sets against slhdsa-c.

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 /*
  * The NIST signature API over a FIPS 205 implementation, for Assay's differential
  * driver: pure SLH-DSA (Algorithms 22 and 24) with an empty context, at the parameter set
